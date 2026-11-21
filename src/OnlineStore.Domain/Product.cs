@@ -4,8 +4,10 @@ public sealed class Product
 {
     public Product(string name, decimal price)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(price);
+        if (string.IsNullOrWhiteSpace(name))
+            throw new ArgumentException("Product name is required.", nameof(name));
+        if (price <= 0)
+            throw new ArgumentOutOfRangeException(nameof(price), price, "Price must be greater than zero.");
 
         Id = Guid.NewGuid();
         Name = name.Trim();
