@@ -30,7 +30,7 @@ internal static class Lab10Demo
             catch (InvalidOperationException ex)
             {
                 await Task.Delay(100);
-                Console.WriteLine($"Handled in UI: {ex.Message}. Status: {cancelled.Status}");
+                Console.WriteLine($"Handled in UI: {ex.Message} Status: {cancelled.Status}");
             }
         }
 
