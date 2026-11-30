@@ -24,7 +24,8 @@ public sealed class Order
     public void AddItem(Product product, int quantity)
     {
         ArgumentNullException.ThrowIfNull(product);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
+        if (quantity <= 0)
+            throw new ArgumentOutOfRangeException(nameof(quantity), quantity, "Quantity must be greater than zero.");
         EnsureCreated();
 
         var existing = _items.FirstOrDefault(item => item.Product.Id == product.Id);
@@ -48,7 +49,7 @@ public sealed class Order
         ArgumentNullException.ThrowIfNull(paymentMethod);
 
         if (Status is OrderStatus.Paid or OrderStatus.Shipped or OrderStatus.Delivered)
-            throw new InvalidOperationException("Order is already paid.");
+            throw new DomainRuleViolationException("ORDER_ALREADY_PAID", "Order is already paid.");
         if (Status == OrderStatus.Cancelled)
             throw new InvalidOperationException("Cancelled order cannot be paid.");
         if (_items.Count == 0)
