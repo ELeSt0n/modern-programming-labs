@@ -15,5 +15,6 @@ switch (args.FirstOrDefault() ?? "1")
     case "5": Lab05Demo.Run(); break;
     case "6": Lab06Demo.Run(); break;
     case "7": await Lab07Demo.RunAsync(); break;
+    case "8": await Lab08Demo.RunAsync(); break;
     default: Console.WriteLine("Unknown lab number."); break;
 }
