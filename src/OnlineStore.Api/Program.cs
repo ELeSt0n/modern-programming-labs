@@ -1,4 +1,6 @@
+using Microsoft.EntityFrameworkCore;
 using OnlineStore.Api.Endpoints;
+using OnlineStore.Api.Persistence;
 using OnlineStore.Api.Services;
 using OnlineStore.Domain.Application;
 
@@ -10,7 +12,9 @@ builder.Services.AddProblemDetails();
 builder.Services.AddSingleton<INotificationService, ConsoleNotificationService>();
 builder.Services.AddTransient<OrderApplicationService>();
 builder.Services.AddSingleton<CustomerCatalog>();
-builder.Services.AddSingleton<IOrderRepository, InMemoryOrderRepository>();
+builder.Services.AddDbContext<StoreDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+builder.Services.AddScoped<IOrderRepository, EfOrderRepository>();
 builder.Services.AddScoped<OrderApiService>();
 
 var app = builder.Build();

@@ -15,6 +15,30 @@ public sealed class Order
         Status = OrderStatus.Created;
     }
 
+    private Order(Guid id, Customer customer, OrderStatus status)
+    {
+        ArgumentNullException.ThrowIfNull(customer);
+
+        Id = id;
+        Customer = customer;
+        Status = status;
+    }
+
+    /// <summary>Відновлює збережене замовлення без відкриття setters назовні.</summary>
+    public static Order Restore(
+        Guid id,
+        Customer customer,
+        IEnumerable<(Product Product, int Quantity)> items,
+        OrderStatus status)
+    {
+        ArgumentNullException.ThrowIfNull(items);
+
+        var order = new Order(id, customer, status);
+        foreach (var (product, quantity) in items)
+            order._items.Add(new OrderItem(product, quantity));
+        return order;
+    }
+
     public Guid Id { get; }
     public Customer Customer { get; }
     public OrderStatus Status { get; private set; }
