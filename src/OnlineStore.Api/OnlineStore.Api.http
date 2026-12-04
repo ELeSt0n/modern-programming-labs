@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:5080
+@customerId = 11111111-1111-1111-1111-111111111111
+# Після POST /orders вставте сюди отриманий id
+@orderId = 00000000-0000-0000-0000-000000000000
+
+GET {{baseUrl}}/health
+
+###
+GET {{baseUrl}}/openapi/v1.json
+
+###
+GET {{baseUrl}}/orders
+
+###
+GET {{baseUrl}}/orders?status=Paid
+
+###
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customerId": "{{customerId}}",
+  "items": [
+    { "productName": "Keyboard", "quantity": 1, "unitPrice": 1450 },
+    { "productName": "Mouse", "quantity": 2, "unitPrice": 650 }
+  ]
+}
+
+###
+GET {{baseUrl}}/orders/{{orderId}}
+
+###
+POST {{baseUrl}}/orders/{{orderId}}/pay?method=card
+
+###
+# Некоректні дані: очікується 400
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customerId": "{{customerId}}",
+  "items": [ { "productName": "Mouse", "quantity": 0, "unitPrice": 650 } ]
+}
